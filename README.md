@@ -66,6 +66,6 @@ Customers who buy something else instead, price cuts before the expiry date, she
 
 All products, prices and customers are made up. There is no company data.
 
-This is a new project from December 2026 on the subject of my M.Sc. work. It is not the original university project, and its numbers are separate. I built it with AI coding tools.
+This is my own project from December 2026. I built it with AI coding tools.
 
 Font: Barlow (SIL Open Font License).
