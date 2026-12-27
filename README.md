@@ -2,7 +2,9 @@
 
 **Two shops with the same customers and the same money in stock. One rule is different, and one shop loses 43% less money.**
 
-![Two shops side by side after 26 weeks](docs/preview.png)
+**[Open the live page](https://adithyamohangupta.github.io/safety-stock-lab/)**
+
+[![Two shops side by side after 26 weeks](docs/preview.png)](https://adithyamohangupta.github.io/safety-stock-lab/)
 
 Many shops give every product the same number of days of safety stock. This project tests what happens when each product gets its own.
 
@@ -24,7 +26,7 @@ What to know before you quote the 43%:
 
 ## Try it
 
-Download the project and open `index.html`. It is one file and works without an internet connection. Play the 26 weeks, click a product to see its numbers, or change customer swings and supplier delays.
+[Open the live page](https://adithyamohangupta.github.io/safety-stock-lab/), or download `index.html`. It is one file and also works without an internet connection. Play the 26 weeks, click a product to see its numbers, or change customer swings and supplier delays.
 
 ## The three rules
 
