@@ -39,8 +39,9 @@ svg{display:block;width:100%;height:auto}svg text{font:15px Barlow,Arial,sans-se
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;color:var(--soft);padding-bottom:6px}th,td{text-align:right;padding:8px 0 8px 12px;border-bottom:1px solid var(--rail)}th:first-child{text-align:left;padding-left:0}thead th{font-weight:400;color:var(--soft);vertical-align:bottom}
 .plain{columns:2;column-gap:48px;margin:14px 0 0;padding-left:20px}.plain li{margin-bottom:8px;break-inside:avoid}
 code{font:600 16px Barlow,Arial,sans-serif;background:#fff;padding:1px 6px}
+.habits button[aria-pressed=true]{background:var(--b);border-color:var(--b)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 36px;padding-left:20px;margin:14px 0 0}.steps b{display:block}
 footer{padding-top:52px;padding-bottom:48px;color:var(--soft)}a{color:var(--b)}
-@media(max-width:820px){header,.shops,.prod,.two,.try{grid-template-columns:1fr}main,header,footer{padding-left:16px;padding-right:16px}.plain{columns:1}h2{font-size:30px}.shops{gap:36px}}
+@media(max-width:820px){.steps,header,.shops,.prod,.two,.try{grid-template-columns:1fr}main,header,footer{padding-left:16px;padding-right:16px}.plain{columns:1}h2{font-size:30px}.shops{gap:36px}}
 </style></head><body>
 <header><h1>Two shops, the same customers, and one rule that is different</h1>
 <p>Shops keep extra stock so shelves don't run empty. That is safety stock. Too little loses sales, too much ends up in the bin. Watch what the rule does over half a year.</p></header>
@@ -68,12 +69,24 @@ footer{padding-top:52px;padding-bottom:48px;color:var(--soft)}a{color:var(--b)}
 <section><h2>The proof: 40 half years, not one</h2>
 <div class="two"><div id="curve"></div><div><table><caption id="cap"></caption><thead><tr><th>Rule</th><th>Customers served</th><th>Thrown away a week</th><th>Lost a week</th></tr></thead><tbody id="rows"></tbody></table><p id="proof"></p></div></div></section>
 
+<section id="computer"><h2>What if a computer orders everything?</h2>
+<p>In many shops a computer or an AI now writes the orders. It is fast and never forgets. But it only sees numbers, never the shelf. Here it orders alone, with shop B's safety stock. Switch on the three habits and watch the blue-green line.</p>
+<div class="bar habits"><button data-h="0" aria-pressed="false">1. Check the suspects</button><button data-h="1" aria-pressed="false">2. Mark sold-out days</button><button data-h="2" aria-pressed="false">3. Announce special days</button></div>
+<div class="two"><div id="auto"></div><div><p id="autoText" role="status" style="font-size:21px;margin-top:0"></p><p id="autoFair"></p></div></div>
+<h3 style="margin-top:34px">The ghost on the shelf</h3>
+<div class="two"><div id="ghost"></div><p id="ghostText" style="margin-top:0"></p></div>
+<h3 style="margin-top:34px">Three habits to try tomorrow</h3>
+<ol class="steps"><li><b>Check the suspects, not every shelf.</b> Every product has a normal rhythm of sales. If the computer shows stock but sales go quiet, put the product on a short list. A person checks only those few shelves and corrects the number.</li>
+<li><b>Mark sold-out days.</b> Few sales on a sold-out day do not mean that few people wanted the product. Don't let the computer lower its forecast because of that day.</li>
+<li><b>Announce special days.</b> Tell the computer about a street party or a heatwave before it happens. Afterwards, tell it that the week was not normal.</li></ol></section>
+
 <section><h2>How it works, and what it leaves out</h2>
 <ul class="plain">
 <li>Shop B learns from 26 weeks of past sales. It has never seen the 26 weeks shown here.</li>
 <li>It tries 41 levels of safety stock for each product on shuffled past weeks and keeps the one that loses the least money.</li>
 <li>Each evening an order goes out if stock on hand and on the way is below the reorder point. Orders are rounded up to full cases.</li>
 <li>In SAP MM these values are the fields <code>EISBE</code> (safety stock) and <code>MINBE</code> (reorder point).</li>
+<li>The ordering computer is a simple learning program written for this page, not the software of any company. Good systems already do some of these steps by themselves.</li>
 <li>All products, prices and customers are made up. There is no company data.</li>
 <li>Not included: customers who buy something else instead, price cuts before the expiry date, shelf space, and staff time.</li>
 </ul></section>
@@ -133,6 +146,17 @@ function proof(){const f=DATA.fair,C=DATA.curve,N={'Same days for all':['#8a2f62
   $('rows').innerHTML=Object.entries(f.methods).map(([k,m])=>`<tr><th><span style="color:${N[k][0]}">${N[k][1]}</span></th><td>${(m.served_share*100).toFixed(1)}%</td><td>${eur(m.waste_value_week)}</td><td>${eur(m.loss_week)}</td></tr>`).join('');
   const o=f.other_shops.map(s=>Math.round(s.less_loss*100));
   $('proof').textContent=`Setting it for each product loses ${Math.round(f.less_loss*100)}% less money. In eight other made-up shops the saving was ${Math.min(...o)} to ${Math.max(...o)}%. It does not come from fuller shelves: slightly more products run empty each day (${(f.methods.Balanced.empty_share*100).toFixed(1)}% instead of ${(f.methods['Same days for all'].empty_share*100).toFixed(1)}%). It comes from throwing away much less: about three quarters of the saving is on the bakery shelf.`}
+const AUTO=DATA.auto,on=[0,0,0];
+function chart(id,label,lines,top,step,fmt,extra=''){const W=innerWidth<820?400:680,X=t=>62+t/DAYS*(W-84),Y=v=>300-v/top*260;let g='';for(let v=0;v<=top;v+=step)g+=`<line x1="62" x2="${W-22}" y1="${Y(v)}" y2="${Y(v)}" stroke="#b4c4ca"/><text x="54" y="${Y(v)+5}" text-anchor="end">${fmt(v)}</text>`;
+  $(id).innerHTML=`<svg viewBox="0 0 ${W} 332" role="img" aria-label="${label}"><text x="0" y="16">${label}</text>${g}${extra?`<line x1="${X(extra)}" x2="${X(extra)}" y1="40" y2="300" stroke="#12303a" stroke-dasharray="4 4"/><text x="${X(extra)+6}" y="52">Street party</text>`:''}${lines.map(([d,c,n,w])=>`<path d="${d.map((v,t)=>(t?'L':'M')+X(t+1).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}<text x="62" y="324">Day 1</text><text x="${W-22}" y="324" text-anchor="end">Day ${DAYS}</text></svg><p class="key" style="margin-top:4px">${lines.map(([,c,n])=>`<i style="background:${c}"></i>${n}&ensp; `).join('')}</p>`}
+const cut=k=>AUTO.other_shops.map(o=>Math.round((1-o.habits/o[k])*100)),lo=k=>Math.min(...cut(k)),hi=k=>Math.max(...cut(k));
+function auto(){const k=on.join(''),g=AUTO.page.ghost,a=AUTO.page.mean['000'],b=AUTO.page.mean[k],v=AUTO.versions,n=on[0]+on[1]+on[2];
+  chart('auto','Money lost so far, one half year',[[AUTO.page.day['000'],'#8a2f62','Computer alone',4],[AUTO.page.day[k],'#00697a','Computer with your help',4]],30000,10000,x=>'€'+x/1000+'k',AUTO.page.party_day);
+  $('autoText').textContent=n?`With ${n===3?'all three habits':n===2?'these two habits':'this habit'}, the shop loses ${eur(b)} a week instead of ${eur(a)}. That is ${Math.round((1-b/a)*100)}% less.${on[1]&&!on[0]?' Habit 2 needs habit 1: first somebody has to find out that the shelf was empty.':''}`:`Alone, the computer loses ${eur(a)} a week. Switch on a habit.`;
+  $('autoFair').textContent=`Averages from 40 half years. "Alone" means that nobody ever corrects the stock numbers. Compared with a shop that counts everything every four weeks (${eur(v.monthly.loss_week)} a week), the three habits still lose ${Math.round(AUTO.less_than_monthly*100)}% less. The list has about ${Math.round(v.habits.checks_day)} products a day, and never more than ${AUTO.checks_max}. In eight other made-up shops the habits lost ${lo('monthly')} to ${hi('monthly')}% less than counting every four weeks, and ${lo('alone')} to ${hi('alone')}% less than the computer alone.`;
+  const h=g.alone,top=Math.ceil(Math.max(...h.record)/50)*50;chart('ghost',`${g.name}: units in stock each evening`,[[h.record,'#e0702f','What the computer sees',3],[h.real,'#12303a','What is on the shelf',3]],top,top/5,x=>Math.round(x));
+  $('ghostText').textContent=`In this shop 1 item in 200 disappears: broken, stolen or scanned wrongly. Nobody tells the computer. So the gap between its number and the shelf grows. At the end the computer sees ${h.record[DAYS-1]} units of ${g.name.toLowerCase()}, enough not to order. The shelf has been empty for ${AUTO.page.stuck} days. No sales look like no demand, so the computer sees no problem. A normal product that suddenly sells nothing is the clue.`}
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;on[i]=1-on[i];b.setAttribute('aria-pressed',!!on[i]);auto()});
 function go(v){playing=v;$('play').textContent=v?'Pause':day>=DAYS?'Play again':'Play';if(v){last=0;requestAnimationFrame(step)}}
 function step(ts){if(!playing)return;if(last)frac+=(ts-last)/1000*(fast?40:9);last=ts;const n=Math.floor(frac);if(n){frac-=n;day=Math.min(DAYS,day+n);draw()}if(day>=DAYS)return go(false);requestAnimationFrame(step)}
 $('play').onclick=()=>{if(!playing&&day>=DAYS)day=0;go(!playing)};
@@ -145,6 +169,6 @@ $('reset').onclick=()=>{seed=1;$('swing').value=1;$('late').value=1;$('cover').v
 $('pick').innerHTML=GROUPS.map(g=>`<optgroup label="${g}">${P0.map((p,i)=>p.group===g?`<option value="${i}">${p.name}</option>`:'').join('')}</optgroup>`).join('');
 $('pick').onchange=e=>{sel=+e.target.value;product()};
 for(const id of['sA','sB'])$(id).onclick=e=>{const b=e.currentTarget.getBoundingClientRect();sel=Math.min(9,Math.floor((e.clientX-b.left)/b.width*10))+10*Math.min(5,Math.floor((e.clientY-b.top)/ROW));product()};
-let wide=innerWidth;addEventListener('resize',()=>{if((wide<820)!==(innerWidth<820)){proof();product()}wide=innerWidth;draw()});build();sel=S.P.map((p,i)=>(S.A.out[i].waste-S.B.out[i].waste)*p.cost).reduce((m,v,i,a)=>v>a[m]?i:m,0);proof();product();document.fonts&&document.fonts.ready.then(draw);
+let wide=innerWidth;addEventListener('resize',()=>{if((wide<820)!==(innerWidth<820)){proof();product();auto()}wide=innerWidth;draw()});build();sel=S.P.map((p,i)=>(S.A.out[i].waste-S.B.out[i].waste)*p.cost).reduce((m,v,i,a)=>v>a[m]?i:m,0);proof();product();auto();document.fonts&&document.fonts.ready.then(draw);
 if(!still)setTimeout(()=>{if(day===0)go(true)},900);
 </script></body></html>

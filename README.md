@@ -24,6 +24,32 @@ What to know before you quote the 43%:
 - **Bakery is about three quarters of it.** Bread that keeps for 2 to 4 days should not get the same safety stock as detergent.
 - **The size depends on the shop.** In eight other made-up shops the saving was 17% to 50%.
 
+## What if a computer orders everything?
+
+In many shops a computer or an AI now writes the orders. It sees numbers, never the shelf. The second part of this project lets a simple learning computer order alone and shows how three things fool it:
+
+| What fools it | What helps |
+| :-- | :-- |
+| **Ghost stock.** Items break, get stolen or are scanned wrongly. The computer sees 31, the shelf is empty, and it stops ordering. | **1. Check the suspects.** The computer lists products that show stock but sell less than normal. A person checks only those shelves. |
+| **Sold-out days.** Nothing sold looks like nobody wanted it. | **2. Mark sold-out days**, so they don't lower the forecast. |
+| **Special days.** A street party looks like the new normal. | **3. Announce special days** before they happen. |
+
+40 test runs, the same customers for everyone, 1 item in 200 disappears:
+
+| Who looks after the numbers | Lost a week |
+| :-- | --: |
+| Computer alone, nobody corrects it | €968 |
+| Everything is counted every four weeks | €489 |
+| **The three habits, about 3 checks a day** | **€402** |
+
+- **The fair comparison is the second row.** The habits lose 18% less than a full count every four weeks. They lose 58% less than a computer that nobody ever corrects, but that is an extreme case.
+- In eight other made-up shops the savings were 10% to 18% and 54% to 61%.
+- Most of the gain comes from habit 1. Habit 2 does almost nothing alone.
+- The settings for the suspect list were chosen on the first shop. The other eight were not used for that.
+- This is a simple program written for this project, not the software of any company. Good systems already do some of this.
+
+The problems are well known in research: [Kang and Gershwin on wrong stock records](https://dspace.mit.edu/bitstream/handle/1721.1/74618/2-854-fall-2004/contents/lecture-notes/kang_gershwin_04.pdf) and [a data set on sold-out days in fresh retail](https://arxiv.org/abs/2505.16319).
+
 ## Try it
 
 [Open the live page](https://adithyamohangupta.github.io/safety-stock-lab/), or download `index.html`. It is one file and also works without an internet connection. Play the 26 weeks, click a product to see its numbers, or change customer swings and supplier delays.
@@ -45,6 +71,7 @@ Every rule uses the same forecast. The rules learn from 26 weeks and are tested 
 ```bash
 pip install -r requirements.txt
 python -m stocklab.study     # about 2 minutes
+python -m stocklab.autopilot # about 2 minutes
 python app/build.py          # puts everything into index.html
 python -m pytest             # tests the model
 node tests/engine.test.js    # checks that the page and Python agree
@@ -60,7 +87,7 @@ node tests/engine.test.js    # checks that the page and Python agree
 
 ## What the model leaves out
 
-Customers who buy something else instead, price cuts before the expiry date, shelf space, minimum order values and staff time. Past sales are treated as true demand, which real shops can't see on days they ran out.
+Customers who buy something else instead, price cuts before the expiry date, shelf space, minimum order values and staff time. In the two-shop comparison, past sales are treated as true demand. The computer part does not do that.
 
 ## About
 

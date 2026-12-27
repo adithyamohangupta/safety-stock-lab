@@ -1,5 +1,7 @@
+import json
 import numpy as np
 import pandas as pd
+from stocklab import autopilot
 from stocklab.model import balanced, learn, rehearse, safety_stock, simulate
 from stocklab.shop import DAYS, demand, products
 
@@ -48,3 +50,28 @@ def test_dearer_stock_means_less_stock():
     p = products(); h = demand(p, DAYS, np.random.default_rng(1))[0]; f, e = learn(h)
     r = rehearse(p, h, f, e, np.random.default_rng(2), runs=4)
     assert balanced(r, 1.0).sum() < balanced(r, 0.0).sum()
+
+
+def shelf(vanish, days=120):
+    p = one(case=1); want = np.full((1, 1, days), 10); z = np.zeros_like(want)
+    return p, np.full((1, 7), 10.), np.array([5.]), dict(want=want, late=z, party=z.astype(bool), vanish=z + vanish)
+
+
+def test_computer_alone_is_fine_when_nothing_vanishes():
+    o = autopilot.run(*shelf(0)); assert o["lost"].sum() == 0
+
+
+def test_vanishing_items_freeze_the_computer_and_a_check_wakes_it():
+    alone, told = autopilot.run(*shelf(1)), autopilot.run(*shelf(1), count=True)
+    assert alone["empty"][0, -7:].all() and told["lost"].sum() < alone["lost"].sum() / 2
+
+
+def test_sold_out_days_do_not_lower_the_forecast():
+    a = shelf(1); plain, kept = (autopilot.run(*a, count=True, sold_out=k)["lost"].sum() for k in (False, True))
+    assert kept <= plain
+
+
+def test_published_numbers_match_the_versions():
+    r = json.loads((autopilot.ROOT / "results/autopilot.json").read_text()); v = r["versions"]
+    assert abs(1 - v["habits"]["loss_week"] / v["alone"]["loss_week"] - r["less_than_alone"]) < .001
+    assert r["page"]["mean"]["111"] == round(v["habits"]["loss_week"]) and r["better_than_alone"] == r["runs"]
