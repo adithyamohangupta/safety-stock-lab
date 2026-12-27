@@ -26,6 +26,10 @@ What to know before you quote the 43%:
 
 ## What if a computer orders everything?
 
+[![Watch the film: the computer sees 31, the shelf is empty](docs/video.jpg)](https://adithyamohangupta.github.io/safety-stock-lab/docs/the-ghost-on-the-shelf.mp4)
+
+*Click the picture to watch the film, 2:47 minutes. The voice is AI-generated.*
+
 In many shops a computer or an AI now writes the orders. It sees numbers, never the shelf. The second part of this project lets a simple learning computer order alone and shows how three things fool it:
 
 | What fools it | What helps |
