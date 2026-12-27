@@ -1,0 +1,61 @@
+MATNR,MAKTX,DISMM,PLIFZ,EISBE,MINBE,BSTRF
+P01,Wheat rolls,VB,1,7,14,2
+P02,Rye bread,VB,1,24,49,6
+P03,Pretzels,VB,1,16,56,2
+P04,Croissants,VB,1,3,8,1
+P05,Toast,VB,1,7,15,2
+P06,Baguette,VB,1,53,101,1
+P07,Muffins,VB,1,3,20,6
+P08,Bagels,VB,1,7,25,8
+P09,Wraps,VB,1,9,27,12
+P10,Raisin buns,VB,1,33,64,6
+P11,Bananas,VB,1,28,51,1
+P12,Apples,VB,2,12,24,2
+P13,Tomatoes,VB,2,9,24,4
+P14,Cucumbers,VB,1,21,43,4
+P15,Peppers,VB,1,42,86,8
+P16,Avocados,VB,2,7,18,4
+P17,Lemons,VB,2,12,32,2
+P18,Carrots,VB,2,36,93,12
+P19,Salad mix,VB,1,27,56,2
+P20,Strawberries,VB,1,13,25,1
+P21,Whole milk,VB,2,6,18,1
+P22,Oat drink,VB,1,13,49,8
+P23,Butter,VB,1,13,24,1
+P24,Yoghurt,VB,2,9,27,4
+P25,Quark,VB,2,5,16,4
+P26,Gouda,VB,1,12,30,8
+P27,Mozzarella,VB,1,24,59,2
+P28,Cream,VB,1,13,32,4
+P29,Eggs,VB,2,7,21,2
+P30,Hummus,VB,1,56,118,6
+P31,Still water,VB,3,23,56,1
+P32,Fizzy water,VB,2,15,44,2
+P33,Cola,VB,4,14,39,1
+P34,Juice,VB,4,30,108,8
+P35,Iced tea,VB,4,7,26,4
+P36,Spritzer,VB,3,18,82,12
+P37,Energy drink,VB,4,42,149,8
+P38,Beer,VB,3,18,51,1
+P39,Coffee,VB,3,36,120,2
+P40,Lemonade,VB,4,15,65,2
+P41,Crisps,VB,2,10,25,4
+P42,Chocolate,VB,3,60,148,4
+P43,Sweets,VB,3,88,227,12
+P44,Peanuts,VB,4,108,319,8
+P45,Crackers,VB,4,14,45,2
+P46,Biscuits,VB,4,43,142,2
+P47,Muesli bars,VB,2,58,134,4
+P48,Popcorn,VB,2,9,22,1
+P49,Pasta,VB,2,34,84,4
+P50,Rice,VB,3,57,211,12
+P51,Toilet paper,VB,6,64,244,6
+P52,Dish soap,VB,6,9,39,2
+P53,Sponges,VB,3,62,197,12
+P54,Bin bags,VB,7,24,166,12
+P55,Detergent,VB,3,12,28,1
+P56,Kitchen roll,VB,5,12,45,2
+P57,Toothpaste,VB,4,26,92,1
+P58,Shampoo,VB,3,10,27,4
+P59,Batteries,VB,5,9,34,4
+P60,Candles,VB,6,42,206,8

@@ -1,0 +1,112 @@
+{
+ "products": 60,
+ "days": 182,
+ "runs": 40,
+ "days_cover": 1.36,
+ "methods": {
+  "Same days for all": {
+   "empty_share": 0.0368,
+   "served_share": 0.9804,
+   "stock_value": 3601.8109,
+   "waste_value_week": 200.2093,
+   "lost_margin_week": 246.0206,
+   "loss_week": 446.23
+  },
+  "Formula": {
+   "empty_share": 0.041,
+   "served_share": 0.978,
+   "stock_value": 3601.772,
+   "waste_value_week": 63.3674,
+   "lost_margin_week": 237.1208,
+   "loss_week": 300.49
+  },
+  "Balanced": {
+   "empty_share": 0.042,
+   "served_share": 0.9798,
+   "stock_value": 3592.0232,
+   "waste_value_week": 24.346,
+   "lost_margin_week": 228.5551,
+   "loss_week": 252.9
+  }
+ },
+ "less_loss": 0.4332,
+ "less_loss_range": [
+  0.3827,
+  0.4897
+ ],
+ "other_shops": [
+  {
+   "shop": 1,
+   "loss_same": 573.7,
+   "loss_formula": 345.0,
+   "loss_balanced": 287.7,
+   "served_same": 0.9799,
+   "served_balanced": 0.9787,
+   "less_loss": 0.4985
+  },
+  {
+   "shop": 2,
+   "loss_same": 366.7,
+   "loss_formula": 258.5,
+   "loss_balanced": 243.8,
+   "served_same": 0.9807,
+   "served_balanced": 0.9796,
+   "less_loss": 0.3352
+  },
+  {
+   "shop": 3,
+   "loss_same": 528.5,
+   "loss_formula": 381.7,
+   "loss_balanced": 326.8,
+   "served_same": 0.9788,
+   "served_balanced": 0.9778,
+   "less_loss": 0.3816
+  },
+  {
+   "shop": 4,
+   "loss_same": 414.4,
+   "loss_formula": 322.4,
+   "loss_balanced": 304.5,
+   "served_same": 0.9776,
+   "served_balanced": 0.9772,
+   "less_loss": 0.2652
+  },
+  {
+   "shop": 5,
+   "loss_same": 267.4,
+   "loss_formula": 256.8,
+   "loss_balanced": 221.8,
+   "served_same": 0.9792,
+   "served_balanced": 0.9784,
+   "less_loss": 0.1705
+  },
+  {
+   "shop": 6,
+   "loss_same": 535.1,
+   "loss_formula": 358.8,
+   "loss_balanced": 327.0,
+   "served_same": 0.9794,
+   "served_balanced": 0.9764,
+   "less_loss": 0.3889
+  },
+  {
+   "shop": 7,
+   "loss_same": 367.7,
+   "loss_formula": 273.7,
+   "loss_balanced": 249.8,
+   "served_same": 0.9811,
+   "served_balanced": 0.9797,
+   "less_loss": 0.3206
+  },
+  {
+   "shop": 8,
+   "loss_same": 488.2,
+   "loss_formula": 395.7,
+   "loss_balanced": 346.2,
+   "served_same": 0.9817,
+   "served_balanced": 0.9778,
+   "less_loss": 0.2909
+  }
+ ],
+ "bakery_share_of_saving": 0.74
+}
